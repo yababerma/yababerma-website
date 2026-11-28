@@ -469,7 +469,7 @@ function seedPrayers() {
 // Konten contoh (testimoni, doa, laporan tahunan) disembunyikan dari publik sampai data riil siap.
 // Data contoh tetap ada di database dan tetap tampil di panel admin. Ubah ke true untuk menampilkannya lagi.
 const SHOW_SAMPLE_CONTENT = false
-const isSampleTestimonial = (t) => String(t.id || '').startsWith('seed-')
+const isSampleTestimonial = (t) => seedTestimonials().some((s) => s.name === t.name && s.quote === t.quote)
 const isSamplePrayer = (p) => seedPrayers().some((s) => s.name === p.name && s.message === p.message)
 const isSampleReport = (r) => seedAnnualReports().some((s) => s.year === r.year && s.total_collected === r.total_collected)
 const hideSample = (items, isSample) => (SHOW_SAMPLE_CONTENT ? items : items.filter((x) => !isSample(x)))
