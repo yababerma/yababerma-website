@@ -12,7 +12,7 @@ import { Card } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
 import { Plus, Pencil, Trash2, Loader2, Save, ExternalLink, Image as ImageIcon, History, FileBarChart, Film, Search, X, Star, CalendarClock } from 'lucide-react';
-import { formatRupiah } from '@/lib/site-data';
+import { formatRupiah, formatInputAngka, stripAngka } from '@/lib/site-data';
 import MediaUpload from '@/components/admin/media-upload';
 import {
   STATUS_OPTIONS, SORT_OPTIONS, StatusBadge, DbBanner, isScheduled, formatDate,
@@ -244,9 +244,9 @@ export default function CampaignManager({ adminKey }) {
 
             {/* Numbers */}
             <div className="grid grid-cols-3 gap-3">
-              <div><Label className="text-sm">Target (Rp)</Label><Input type="number" min="0" value={form.targetAmount} onChange={(e) => set({ targetAmount: e.target.value })} className="rounded-xl mt-1" /></div>
-              <div><Label className="text-sm">Terkumpul (Rp)</Label><Input type="number" min="0" value={form.collectedAmount} onChange={(e) => set({ collectedAmount: e.target.value })} className="rounded-xl mt-1" /></div>
-              <div><Label className="text-sm">Jumlah Donatur</Label><Input type="number" min="0" value={form.donor_count} onChange={(e) => set({ donor_count: e.target.value })} className="rounded-xl mt-1" /></div>
+              <div><Label className="text-sm">Target (Rp)</Label><Input inputMode="numeric" value={formatInputAngka(form.targetAmount)} onChange={(e) => set({ targetAmount: stripAngka(e.target.value) })} className="rounded-xl mt-1" /></div>
+              <div><Label className="text-sm">Terkumpul (Rp)</Label><Input inputMode="numeric" value={formatInputAngka(form.collectedAmount)} onChange={(e) => set({ collectedAmount: stripAngka(e.target.value) })} className="rounded-xl mt-1" /></div>
+              <div><Label className="text-sm">Jumlah Donatur</Label><Input inputMode="numeric" value={formatInputAngka(form.donor_count)} onChange={(e) => set({ donor_count: stripAngka(e.target.value) })} className="rounded-xl mt-1" /></div>
             </div>
             <p className="text-[11px] text-muted-foreground -mt-2">Angka Terkumpul &amp; Jumlah Donatur diisi &amp; diperbarui manual oleh admin.</p>
 

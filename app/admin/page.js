@@ -15,7 +15,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, Di
 import { Textarea } from '@/components/ui/textarea';
 import { Switch } from '@/components/ui/switch';
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Legend, BarChart, Bar, XAxis, YAxis, CartesianGrid } from 'recharts';
-import { formatRupiah, ORG } from '@/lib/site-data';
+import { formatRupiah, formatInputAngka, stripAngka, ORG } from '@/lib/site-data';
 import CampaignManager from '@/components/admin/campaign-manager';
 import SliderManager from '@/components/admin/slider-manager';
 import NewsManager from '@/components/admin/news-manager';
@@ -754,10 +754,10 @@ export default function AdminPage() {
                           <p className="text-xs text-muted-foreground">{formatRupiah(o.price)} / {o.unit}</p>
                         </div>
                         <div className="col-span-3 md:col-span-3">
-                          <Input type="number" min="0" value={o.quota} onChange={(e) => setKurbanField(idx, 'quota', e.target.value)} className="rounded-lg" />
+                          <Input inputMode="numeric" value={formatInputAngka(o.quota)} onChange={(e) => setKurbanField(idx, 'quota', stripAngka(e.target.value))} className="rounded-lg" />
                         </div>
                         <div className="col-span-3 md:col-span-3">
-                          <Input type="number" min="0" value={o.sold_base} onChange={(e) => setKurbanField(idx, 'sold_base', e.target.value)} className="rounded-lg" />
+                          <Input inputMode="numeric" value={formatInputAngka(o.sold_base)} onChange={(e) => setKurbanField(idx, 'sold_base', stripAngka(e.target.value))} className="rounded-lg" />
                         </div>
                       </div>
                     ))}

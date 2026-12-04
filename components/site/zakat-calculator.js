@@ -5,7 +5,7 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { DonateButton } from '@/components/site/donation-modal';
-import { formatRupiah, GOLD_PRICE_PER_GRAM, NISHAB_GRAM, ZAKAT_RATE } from '@/lib/site-data';
+import { formatRupiah, formatInputAngka, stripAngka, GOLD_PRICE_PER_GRAM, NISHAB_GRAM, ZAKAT_RATE } from '@/lib/site-data';
 import { Wallet, Coins, Info, CheckCircle2, AlertCircle } from 'lucide-react';
 
 const ZAKAT_CAMPAIGN = { slug: 'zakat-maal-penyaluran-produktif', title: 'Penyaluran Zakat Maal Produktif', category: 'zakat' };
@@ -16,7 +16,7 @@ function CurrencyInput({ label, value, onChange }) {
       <Label className="text-sm">{label}</Label>
       <div className="relative mt-1">
         <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground text-sm">Rp</span>
-        <Input type="number" value={value} onChange={(e) => onChange(e.target.value)} className="pl-9 rounded-xl" placeholder="0" />
+        <Input inputMode="numeric" value={formatInputAngka(value)} onChange={(e) => onChange(stripAngka(e.target.value))} className="pl-9 rounded-xl" placeholder="0" />
       </div>
     </div>
   );

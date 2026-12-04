@@ -9,7 +9,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Checkbox } from '@/components/ui/checkbox';
 import { toast } from 'sonner';
 import { Check, Copy, Loader2, ArrowLeft, Heart, ShieldCheck, MessageCircle, PartyPopper, Award, BookOpen, FileText, Gift, Share2 } from 'lucide-react';
-import { BANKS, formatRupiah, waLink, donationWaMessage } from '@/lib/site-data';
+import { BANKS, formatRupiah, formatInputAngka, stripAngka, waLink, donationWaMessage } from '@/lib/site-data';
 import { useSiteSettings } from '@/components/site/use-site-settings';
 import { isKurbanDonation, downloadKurbanCertificate, isWakafDonation, downloadWakafCertificate, isZakatDonation, downloadZakatReceipt } from '@/lib/receipts';
 import { downloadGreetingCard, shareGreetingWhatsApp, getGreetingDataUrl } from '@/lib/greeting-card';
@@ -157,7 +157,7 @@ export function DonationDialog({ open, setOpen, campaign, presetAmount, presetTy
                 <Label className="text-xs text-muted-foreground">Atau masukkan nominal lain</Label>
                 <div className="relative mt-1">
                   <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground text-sm">Rp</span>
-                  <Input type="number" value={custom} onChange={(e) => setCustom(e.target.value)} className="pl-9 rounded-xl" placeholder="0" />
+                  <Input inputMode="numeric" value={formatInputAngka(custom)} onChange={(e) => setCustom(stripAngka(e.target.value))} className="pl-9 rounded-xl" placeholder="0" />
                 </div>
               </div>
               <Button className="w-full rounded-xl" disabled={!finalAmount || finalAmount < 1000} onClick={next}>Lanjutkan</Button>

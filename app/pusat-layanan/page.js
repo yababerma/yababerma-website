@@ -9,7 +9,7 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@/components/ui/select';
 import ZakatCalculator from '@/components/site/zakat-calculator';
-import { BANKS, waLink } from '@/lib/site-data';
+import { BANKS, waLink, formatInputAngka, stripAngka } from '@/lib/site-data';
 import { useSiteSettings } from '@/components/site/use-site-settings';
 import { Calculator, MessageCircleQuestion, ReceiptText, MapPin, Phone, Mail, Clock, Loader2, Upload, MessageCircle, CheckCircle2 } from 'lucide-react';
 
@@ -113,7 +113,7 @@ export default function PusatLayananPage() {
                   <SelectContent>{BANKS.map((b) => <SelectItem key={b.code} value={b.code}>{b.name}</SelectItem>)}</SelectContent>
                 </Select>
               </div>
-              <div><Label className="text-sm">Nominal Transfer *</Label><Input type="number" value={form.amount} onChange={(e) => setForm({ ...form, amount: e.target.value })} className="rounded-xl mt-1" placeholder="Contoh: 100000" /></div>
+              <div><Label className="text-sm">Nominal Transfer *</Label><Input inputMode="numeric" value={formatInputAngka(form.amount)} onChange={(e) => setForm({ ...form, amount: stripAngka(e.target.value) })} className="rounded-xl mt-1" placeholder="Contoh: 100.000" /></div>
             </div>
             <div><Label className="text-sm">Program yang Didonasikan</Label><Input value={form.program} onChange={(e) => setForm({ ...form, program: e.target.value })} className="rounded-xl mt-1" placeholder="Contoh: Wakaf Al-Qur'an" /></div>
             <div><Label className="text-sm">Catatan / Pesan</Label><Textarea value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} rows={3} className="rounded-xl mt-1" placeholder="Tanggal & keterangan transfer..." /></div>
