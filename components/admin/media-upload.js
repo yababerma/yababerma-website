@@ -5,6 +5,16 @@ import { Button } from '@/components/ui/button';
 import { Loader2, UploadCloud, X, FileText, Image as ImageIcon, ExternalLink } from 'lucide-react';
 import { toast } from 'sonner';
 
+// HEIC/HEIF (foto iPhone) tidak didukung server, jadi diubah ke JPEG di browser sebelum diunggah.
+const isHeic = (f) => /\.(heic|heif)$/i.test(f.name || '') || /^image\/hei[cf]$/i.test(f.type || '');
+async function convertHeic(file) {
+  if (!isHeic(file)) return file;
+  const { default: heic2any } = await import('heic2any');
+  const out = await heic2any({ blob: file, toType: 'image/jpeg', quality: 0.9 });
+  const blob = Array.isArray(out) ? out[0] : out;
+  return new File([blob], (file.name || 'image').replace(/\.(heic|heif)$/i, '') + '.jpg', { type: 'image/jpeg' });
+}
+
 // Client-side downscale/compress for large images to avoid proxy limits & keep DB light.
 async function compressImage(file, maxDim = 1920, quality = 0.85) {
   if (!file.type.startsWith('image/') || file.type === 'image/gif') return file;
@@ -26,7 +36,7 @@ export default function MediaUpload({ adminKey, kind = 'image', value, fileName,
   const inputRef = useRef(null);
   const [busy, setBusy] = useState(false);
   const isImage = kind === 'image';
-  const accept = isImage ? 'image/*' : 'application/pdf,image/*';
+  const accept = isImage ? 'image/*,.heic,.heif' : 'application/pdf,image/*,.heic,.heif';
 
   const handle = async (e) => {
     const file = e.target.files && e.target.files[0];
@@ -35,7 +45,11 @@ export default function MediaUpload({ adminKey, kind = 'image', value, fileName,
     setBusy(true);
     try {
       let up = file;
-      if (isImage) up = await compressImage(file);
+      if (isHeic(file)) {
+        try { up = await convertHeic(file); }
+        catch { toast.error('Gagal mengonversi foto HEIC. Coba ekspor ulang sebagai JPG.'); return; }
+      }
+      if (isImage) up = await compressImage(up);
       const fd = new FormData();
       fd.append('file', up);
       const r = await fetch('/api/admin/upload', { method: 'POST', headers: { 'x-admin-key': adminKey }, body: fd });
